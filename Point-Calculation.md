@@ -1,0 +1,13 @@
+# When the ball collides with a line, that will trigger a function in the Point_Tracker.gd script attached to the RigidBody node of the ball
+The function will check if the collision was in fact a line and if so will pass it to the point calculator function
+The calculator will check what coefficients are non-zero and add the corresponding exponents together. It will then apply that sum as a multiplier for the base 5 points awarded by all lines collided with. After that calculation, it will check if the ball has previously collided with other lines of the same degree (i.e. collided with two lines made using the equation x^2 + x + 1). If the number of recurring collisions with polynomials of the same degree keep goes over the set threshold, 2 points will be deducted from the score for the line being collided that caused the threshold to be exceeded. If it keeps happening, then one point is deducted from the line's point award. If a collision is not the same degree polynomial as the previous one, then that counter resets. The points awarded by a line get added to the whatever the player's current score is.
+
+# Design Decisions and Reasoning
+Calculation Logic:
+> There was a big worry that players could cheese the game by taking what could be given to just a single line and putting many smaller lines of the same degree to get even more points. That is not good gameplay, it's boring. To combat this, the original idea was build points, but that would not allow bigger ball track creations. It just did not feel right for the game. Then the logic that if the game were to penalize the player for using the aforementioned cheese strategy, then the problem would solve itself. Even if people get a small reduction in points, the goal of getting the highest possible points combined with that will give that slightest irritation that will motivate them to do better and get no penalty. Which means the cheese strategy is not used (or at least far more tedious to use which is a good deterrent as well).
+
+Location of Calculation Script:
+> The Godot RigidBody node comes with a built in function for when a collision event gets triggered
+> The user is able to attach a script and have it extend the RigidBody class
+> In that script, you can override the function in the script with a function of the same header to enable custom behavior upon collision
+> It is for that reason that the point tracking script was attached to the ball
