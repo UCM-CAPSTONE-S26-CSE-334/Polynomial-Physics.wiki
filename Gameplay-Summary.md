@@ -1,0 +1,1 @@
+The goal is for the player to create polynomial lines by providing values for the coefficients and place them such that they form a track for a physics ball to start from its randomized position and make it to the randomized goal position. The higher the degree of the line, the more the player is rewarded in points. The player's incentive is to get the most points.
